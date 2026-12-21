@@ -118,7 +118,7 @@ export default function Home() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#main" aria-label="FESTACOL — к началу страницы" onClick={() => setMenuOpen(false)}>
-            <img src="./images/logo.png" alt="FESTACOL" width="500" height="108" />
+            <img src="./images/logo-forest.png" alt="FESTACOL" width="500" height="108" />
           </a>
           <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Основная навигация">
             {navItems.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}

@@ -4,8 +4,8 @@
 
 :root {
   font-family: 'Golos Text', sans-serif;
-  color: oklch(0.205 0.012 80);
-  background: oklch(0.975 0.008 90);
+  color: oklch(0.2618 0.0591 130.98);
+  background: oklch(0.9529 0.0106 106.6);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -49,8 +49,8 @@ svg {
 }
 
 ::selection {
-  color: oklch(0.205 0.012 80);
-  background: oklch(0.88 0.19 96);
+  color: oklch(0.2618 0.0591 130.98);
+  background: oklch(0.6978 0.0976 129.68);
 }
 
 @media (prefers-reduced-motion: reduce) {
