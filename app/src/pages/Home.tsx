@@ -53,25 +53,23 @@ const faq = [
   },
   {
     question: 'Как получить консультацию или заказать?',
-    answer: 'Выберите продукт на витрине и подготовьте запрос через форму. Она сформирует письмо на info@parket-pro.com, которое вы отправите из своей почтовой программы. Для срочного подбора позвоните +7 499 648-87-77.',
+    answer: 'Выберите продукт в каталоге и подготовьте запрос через форму. Она сформирует письмо на info@parket-pro.com, которое вы отправите из своей почтовой программы. Для срочного подбора позвоните +7 499 648-87-77.',
   },
 ]
 
 const process = [
-  { step: 'Подготовить', product: 'Primer PU Eco', image: './images/primer-pu.webp', text: 'Оценить, очистить и укрепить основание. Проверить влажность и выполнить грунтование по инструкции.' },
-  { step: 'Соединить', product: 'MS-PRO · MS-SPC · PU-2K', image: './images/ms-spc.webp', text: 'Выбрать состав и шпатель. Наносить на участок, который можно закрыть за открытое время клея.' },
-  { step: 'Завершить', product: 'Cleaner', image: './images/cleaner.webp', text: 'Выдержать время отверждения и аккуратно удалить следы клея с поверхности и инструментов.' },
+  { step: 'Подготовить основание', product: 'Primer PU Eco', text: 'Оценить, очистить и укрепить основание. Проверить влажность и выполнить грунтование по инструкции.' },
+  { step: 'Нанести клей', product: 'MS-PRO · MS-SPC · PU-2K', text: 'Выбрать состав и шпатель. Наносить на участок, который можно закрыть за открытое время клея.' },
+  { step: 'Завершить монтаж', product: 'Cleaner', text: 'Выдержать время отверждения и аккуратно удалить следы клея с поверхности и инструментов.' },
 ]
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [selectedId, setSelectedId] = useState('ms-pro')
   const [detailProduct, setDetailProduct] = useState<Product | null>(null)
   const [activeImage, setActiveImage] = useState(0)
   const [form, setForm] = useState({ name: '', phone: '', product: '', message: '' })
   const [formStatus, setFormStatus] = useState<FormStatus>('idle')
 
-  const selectedProduct = products.find(product => product.id === selectedId)!
   const mailto = `mailto:info@parket-pro.com?subject=${encodeURIComponent(`Запрос FESTACOL — ${form.product || 'подбор продукта'}`)}&body=${encodeURIComponent(`Имя: ${form.name}\nТелефон: ${form.phone}\nПродукт: ${form.product}\nЗадача: ${form.message || 'Не указана'}`)}`
 
   useEffect(() => {
@@ -124,7 +122,7 @@ export default function Home() {
             {navItems.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
             <a className="mobile-phone" href="tel:+74996488777">+7 499 648-87-77</a>
           </nav>
-          <a className="header-cta" href="#selection">Сравнить клеи<ArrowUpRight size={18} /></a>
+          <a className="header-cta" href="#catalog">Каталог продукции<ArrowDown size={17} /></a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
             {menuOpen ? <X /> : <Menu />}
           </button>
@@ -133,76 +131,59 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-rule" aria-hidden="true" />
           <div className="section-shell hero-inner">
-            <div className="hero-meta"><span>FESTACOL / PROFESSIONAL</span><span>Клеевые системы для напольных покрытий</span></div>
+            <div className="hero-meta"><span>FESTACOL / PROFESSIONAL</span><span>Москва · PARKETPRO</span></div>
             <div className="hero-main">
               <div className="hero-copy">
-                <h1 id="hero-title">Клей,<br />который<br /><span>держит.</span></h1>
-                <p className="hero-lead">Паркет, инженерная доска, SPC и LVT. Одна система для подготовки, монтажа и финишной очистки.</p>
+                <h1 id="hero-title">Клей, который<br /><span>держит.</span></h1>
+                <p className="hero-lead">Профессиональные системы для паркета, инженерной доски, SPC и LVT. От подготовки основания до финишной очистки.</p>
                 <div className="hero-actions">
-                  <a className="button button--dark" href="#catalog">Выбрать состав<ArrowRight size={19} /></a>
-                  <a className="hero-link" href="#technology">Как работает система<ArrowDown size={18} /></a>
+                  <a className="button button--dark" href="#catalog">Перейти к продуктам<ArrowRight size={19} /></a>
+                  <a className="hero-link" href="#technology">Посмотреть технологию<ArrowDown size={18} /></a>
                 </div>
               </div>
               <div className="hero-visual">
-                <span className="hero-ms" aria-hidden="true">MS</span>
-                <div className="hero-rings" aria-hidden="true"><i /><i /><i /></div>
                 <img className="hero-product" src="./images/ms-pro-cut.webp" alt="Клей FESTACOL MS-PRO, банка 7 кг" width="1274" height="1126" fetchPriority="high" />
                 <div className="hero-time"><strong>40–50</strong><span>минут<br />открытое время</span></div>
                 <span className="hero-product-label">MS-PRO <i /> 7 КГ</span>
               </div>
             </div>
-            <div className="hero-bottom">
-              <div><strong>MS + PU</strong><span>две технологии сцепления</span></div>
-              <div><strong>05</strong><span>продуктов для полного цикла</span></div>
-              <a href="tel:+74996488777"><strong>+7 499 648-87-77</strong><span>подбор в PARKETPRO</span></a>
-            </div>
           </div>
         </section>
 
-        <div className="brand-ticker" aria-label="Линейка FESTACOL">
-          <div className="section-shell"><span>MS-PRO</span><i /> <span>MS-SPC</span><i /> <span>PRIMER PU ECO</span><i /> <span>PU-2K</span><i /> <span>CLEANER</span></div>
-        </div>
-
         <section className="catalog" id="catalog" aria-labelledby="catalog-title">
           <div className="section-shell">
-            <div className="catalog-heading">
-              <p className="section-label">Витрина продукции</p>
-              <h2 id="catalog-title">Выберите<br />свой состав.</h2>
-              <p>Пять продуктов — от грунтования до очистки. Переключайте названия, чтобы сравнить назначение, фасовку и основные параметры.</p>
+            <div className="section-heading">
+              <p className="section-label">Каталог / 05 продуктов</p>
+              <h2 id="catalog-title">Вся система.<br />В одном списке.</h2>
+              <p>Назначение, ключевые параметры и стоимость — без переключателей. Откройте карточку для полной информации.</p>
             </div>
-            <div className="product-explorer">
-              <div className="product-tabs" role="group" aria-label="Выбор продукта FESTACOL">
-                {products.map((product, index) => (
-                  <button key={product.id} type="button" aria-pressed={selectedId === product.id} onClick={() => setSelectedId(product.id)}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <strong>{product.name}</strong>
-                    <small>{product.pack}</small>
-                    <ArrowUpRight />
+            <div className="product-list">
+              {products.map(product => (
+                <article className="product-row" key={product.id} aria-labelledby={`product-${product.id}-title`}>
+                  <button className="product-row-image" type="button" onClick={() => openProduct(product)} aria-label={`Открыть ${product.name}`}>
+                    <img src={product.images[0].src} alt={product.images[0].alt} width="1400" height="1400" loading="lazy" />
                   </button>
-                ))}
-              </div>
-              <div className="product-spotlight" aria-live="polite">
-                <button className="spotlight-image" type="button" onClick={() => openProduct(selectedProduct)} aria-label={`Открыть ${selectedProduct.name}`}>
-                  <span>{selectedProduct.category}</span>
-                  <img src={selectedProduct.images[0].src} alt={selectedProduct.images[0].alt} width="1400" height="1400" loading="lazy" />
-                  <small>Нажмите, чтобы увидеть детали<Plus size={15} /></small>
-                </button>
-                <div className="spotlight-content">
-                  <p className="spotlight-kind">{selectedProduct.kind}</p>
-                  <h3>{selectedProduct.name}</h3>
-                  <p className="spotlight-description">{selectedProduct.description}</p>
-                  <div className="spotlight-specs">
-                    {selectedProduct.specs.map(spec => <div key={spec.label}><span>{spec.label}</span><strong>{spec.value}</strong></div>)}
+                  <div className="product-row-title">
+                    <p>{product.kind}</p>
+                    <h3 id={`product-${product.id}-title`}>{product.name}</h3>
+                    <span>{product.category}</span>
                   </div>
-                  <div className="spotlight-buy"><span>{selectedProduct.pack}</span><strong>{formatPrice(selectedProduct.price)}</strong></div>
-                  <div className="spotlight-actions">
-                    <button className="button button--dark" type="button" onClick={() => openProduct(selectedProduct)}>Все характеристики<ArrowRight size={18} /></button>
-                    <button className="request-button" type="button" onClick={() => requestProduct(selectedProduct)}>Запросить<ArrowUpRight size={18} /></button>
+                  <p className="product-row-description">{product.short}. {product.description}</p>
+                  <div className="product-row-specs">
+                    {product.specs.slice(0, 2).map(spec => <div key={spec.label}><span>{spec.label}</span><strong>{spec.value}</strong></div>)}
                   </div>
-                </div>
-              </div>
+                  <div className="product-row-buy">
+                    <span>{product.pack}</span>
+                    <strong>{formatPrice(product.price)}</strong>
+                    <div>
+                      <button className="row-details" type="button" onClick={() => openProduct(product)}>Характеристики<ArrowRight size={16} /></button>
+                      <button className="row-request" type="button" onClick={() => requestProduct(product)}>Запросить<ArrowUpRight size={16} /></button>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
             <p className="price-note">Цены и характеристики перенесены с действующего сайта FESTACOL. Актуальность, наличие и совместимость подтвердите у PARKETPRO перед заказом и применением.</p>
           </div>
@@ -210,8 +191,8 @@ export default function Home() {
 
         <section className="comparison" id="selection" aria-labelledby="comparison-title">
           <div className="section-shell">
-            <div className="comparison-heading">
-              <p className="section-label section-label--light">Сравнение клеев</p>
+            <div className="section-heading">
+              <p className="section-label">Сравнение клеев</p>
               <h2 id="comparison-title">Три состава.<br />Разные задачи.</h2>
               <p>Сопоставьте основные параметры перед выбором. Окончательную совместимость с покрытием и основанием подтвердит специалист.</p>
             </div>
@@ -224,24 +205,28 @@ export default function Home() {
                 </tbody>
               </table>
             </div>
-            <a className="comparison-help" href="#contacts">Не уверены в выборе? Обсудим задачу<ArrowRight /></a>
+            <a className="comparison-help" href="#contacts">Обсудить задачу со специалистом<ArrowRight /></a>
           </div>
         </section>
 
         <section className="technology" id="technology" aria-labelledby="technology-title">
-          <div className="section-shell">
+          <div className="section-shell technology-layout">
             <div className="technology-heading">
               <p className="section-label">Технология FESTACOL</p>
-              <h2 id="technology-title">Не просто клей.<br />Полный цикл работ.</h2>
+              <h2 id="technology-title">Полный цикл.<br />Один стандарт.</h2>
               <p>Качество покрытия зависит от всей последовательности: основание, правильное нанесение и аккуратный финиш.</p>
+              <a className="hero-link" href="#contacts">Получить консультацию<ArrowUpRight size={18} /></a>
             </div>
-            <div className="process-line">
+            <div className="process-list">
               {process.map((item, index) => (
                 <article key={item.step}>
-                  <div className="process-image"><span>{String(index + 1).padStart(2, '0')}</span><img src={item.image} alt={`FESTACOL ${item.product}`} width="1400" height="1400" loading="lazy" /></div>
-                  <p className="process-product">{item.product}</p>
-                  <h3>{item.step}</h3>
-                  <p>{item.text}</p>
+                  <span className="process-index">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="process-product">{item.product}</p>
+                    <h3>{item.step}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <ArrowDown aria-hidden="true" />
                 </article>
               ))}
             </div>
@@ -251,7 +236,7 @@ export default function Home() {
         <section className="contacts" id="contacts" aria-labelledby="contacts-title">
           <div className="section-shell contacts-inner">
             <div className="contacts-copy">
-              <p className="section-label section-label--light">PARKETPRO · Москва</p>
+              <p className="section-label">PARKETPRO · Москва</p>
               <h2 id="contacts-title">Есть задача?<br />Подберём систему.</h2>
               <p>Опишите покрытие и основание. Форма подготовит письмо — вы проверите его перед отправкой через свою почтовую программу.</p>
               <div className="contact-links">
@@ -269,12 +254,12 @@ export default function Home() {
               <label>Задача<textarea rows={3} value={form.message} onChange={event => updateForm('message', event.target.value)} placeholder="Покрытие, площадь, основание" /></label>
               {formStatus === 'error' && <p className="form-message form-message--error" role="alert">Укажите имя, телефон не короче 10 цифр и выберите продукт.</p>}
               {formStatus === 'ready' && <div className="form-message form-message--success" role="status"><CheckCircle2 /><p><strong>Запрос подготовлен.</strong><br />Откройте письмо и отправьте его через свою почту.</p><a className="button button--dark" href={mailto}>Открыть письмо<Mail size={18} /></a></div>}
-              <button className="button button--dark form-submit" type="submit">Подготовить запрос<ArrowRight /></button>
+              <button className="button form-submit" type="submit">Подготовить запрос<ArrowRight /></button>
               <small className="form-hint">Данные никуда не отправляются автоматически.</small>
             </form>
           </div>
           <div className="section-shell contact-faq">
-            <div><p className="section-label section-label--light">Перед монтажом</p><h2>Вопросы<br />по делу.</h2></div>
+            <div><p className="section-label">Перед монтажом</p><h2>Вопросы<br />по делу.</h2></div>
             <div className="faq-list">
               {faq.map(item => <details key={item.question}><summary>{item.question}<Plus /></summary><p>{item.answer}</p></details>)}
             </div>
