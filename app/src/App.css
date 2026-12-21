@@ -1,16 +1,16 @@
-/* FESTACOL — warm forest palette: #F0F0E8 / #8AAA68 / #4A6A28 / #1A2A08 */
+/* FESTACOL — neutral navy palette: #F8FAFC / #DBEAFE / #2563EB / #102348 */
 :root {
-  --p-sage: oklch(0.6978 0.0976 129.68);
-  --p-sage-hover: oklch(0.65 0.095 130);
-  --p-forest: oklch(0.484 0.101 131.02);
-  --p-ink: oklch(0.2618 0.0591 130.98);
-  --p-paper: oklch(0.9529 0.0106 106.6);
-  --p-surface: oklch(0.982 0.008 110);
-  --p-muted: oklch(0.43 0.04 130);
-  --p-border: oklch(0.8 0.025 120);
-  --color-accent: var(--p-sage);
-  --color-accent-hover: var(--p-sage-hover);
-  --color-forest: var(--p-forest);
+  --p-accent: oklch(0.9319 0.0316 255.59);
+  --p-accent-hover: oklch(0.9 0.05 258);
+  --p-blue: oklch(0.5461 0.2152 262.88);
+  --p-ink: oklch(0.2634 0.0735 262.15);
+  --p-paper: oklch(0.9842 0.0034 247.86);
+  --p-surface: oklch(0.9842 0.0034 247.86);
+  --p-muted: oklch(0.46 0.035 260);
+  --p-border: oklch(0.82 0.015 255);
+  --color-accent: var(--p-accent);
+  --color-accent-hover: var(--p-accent-hover);
+  --color-blue: var(--p-blue);
   --color-dark: var(--p-ink);
   --color-paper: var(--p-paper);
   --color-surface: var(--p-surface);
@@ -18,7 +18,8 @@
   --color-muted: var(--p-muted);
   --color-border: var(--p-border);
   --color-on-dark: var(--p-paper);
-  --color-muted-dark: oklch(0.82 0.03 120);
+  --color-muted-dark: oklch(0.84 0.025 255);
+  --color-photo: oklch(1 0 0);
 }
 
 #root {
@@ -64,7 +65,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--color-forest);
+  color: var(--color-blue);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -122,7 +123,7 @@ summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--color-forest);
+  outline: 3px solid var(--color-blue);
   outline-offset: 4px;
 }
 
@@ -180,7 +181,7 @@ textarea:focus-visible {
 .site-header {
   position: relative;
   z-index: 40;
-  border-bottom: 1px solid oklch(0.2618 0.0591 130.98 / 0.45);
+  border-bottom: 1px solid oklch(0.2634 0.0735 262.15 / 0.45);
   background: var(--color-paper);
 }
 
@@ -259,7 +260,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(90deg, oklch(0.2618 0.0591 130.98 / 0.08) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, oklch(0.2634 0.0735 262.15 / 0.08) 1px, transparent 1px);
   background-size: 25% 100%;
 }
 
@@ -272,7 +273,7 @@ textarea:focus-visible {
 
 .hero-meta {
   min-height: 64px;
-  border-bottom: 1px solid oklch(0.2618 0.0591 130.98 / 0.35);
+  border-bottom: 1px solid oklch(0.2634 0.0735 262.15 / 0.35);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -304,7 +305,7 @@ textarea:focus-visible {
 }
 
 .hero h1 span {
-  color: var(--color-forest);
+  color: var(--color-blue);
 }
 
 .hero-lead {
@@ -343,7 +344,7 @@ textarea:focus-visible {
   position: absolute;
   top: 44%;
   left: 50%;
-  color: oklch(0.2618 0.0591 130.98 / 0.075);
+  color: oklch(0.2634 0.0735 262.15 / 0.075);
   font-family: 'Onest', sans-serif;
   font-size: clamp(220px, 25vw, 380px);
   font-weight: 900;
@@ -358,14 +359,14 @@ textarea:focus-visible {
   left: 51%;
   width: min(78%, 500px);
   aspect-ratio: 1;
-  border: 2px solid var(--color-forest);
+  border: 2px solid var(--color-blue);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
 
 .hero-rings i {
   position: absolute;
-  border: 2px solid var(--color-forest);
+  border: 2px solid var(--color-blue);
   border-radius: 50%;
 }
 
@@ -389,7 +390,7 @@ textarea:focus-visible {
   z-index: 3;
   width: min(92%, 600px);
   height: auto;
-  filter: drop-shadow(18px 28px 20px oklch(0.2618 0.0591 130.98 / 0.24));
+  filter: drop-shadow(18px 28px 20px oklch(0.2634 0.0735 262.15 / 0.24));
   transform: translateX(-50%) rotate(4deg);
 }
 
@@ -435,11 +436,11 @@ textarea:focus-visible {
 .hero-product-label i {
   width: 32px;
   height: 2px;
-  background: var(--color-forest);
+  background: var(--color-blue);
 }
 
 .hero-bottom {
-  border-top: 1px solid oklch(0.2618 0.0591 130.98 / 0.45);
+  border-top: 1px solid oklch(0.2634 0.0735 262.15 / 0.45);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
 }
@@ -448,7 +449,7 @@ textarea:focus-visible {
 .hero-bottom > a {
   min-height: 96px;
   padding: 20px 28px;
-  border-left: 1px solid oklch(0.2618 0.0591 130.98 / 0.35);
+  border-left: 1px solid oklch(0.2634 0.0735 262.15 / 0.35);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -498,7 +499,7 @@ textarea:focus-visible {
   width: 5px;
   height: 5px;
   flex: 0 0 auto;
-  background: var(--color-forest);
+  background: var(--color-blue);
 }
 
 /* Product explorer replaces both card grids and editorial rows. */
@@ -645,7 +646,7 @@ textarea:focus-visible {
   height: 100%;
   max-height: 480px;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   transition: transform 220ms ease-out;
 }
 
@@ -658,7 +659,7 @@ textarea:focus-visible {
   right: 24px;
   bottom: 24px;
   left: 24px;
-  border-top: 1px solid oklch(0.2618 0.0591 130.98 / 0.4);
+  border-top: 1px solid oklch(0.2634 0.0735 262.15 / 0.4);
   padding-top: 14px;
   display: flex;
   align-items: center;
@@ -678,7 +679,7 @@ textarea:focus-visible {
 
 .spotlight-kind {
   min-height: 38px;
-  color: var(--color-forest);
+  color: var(--color-blue);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -836,7 +837,7 @@ textarea:focus-visible {
   margin-top: 12px;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid oklch(0.6978 0.0976 129.68 / 0.45);
+  border-bottom: 1px solid oklch(0.9319 0.0316 255.59 / 0.45);
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -915,7 +916,7 @@ textarea:focus-visible {
   top: 0;
   left: 0;
   z-index: 2;
-  color: var(--color-forest);
+  color: var(--color-blue);
   font-family: 'Onest', sans-serif;
   font-size: 13px;
   font-weight: 800;
@@ -925,11 +926,11 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 
 .process-product {
-  color: var(--color-forest);
+  color: var(--color-blue);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -950,11 +951,11 @@ textarea:focus-visible {
   line-height: 1.7;
 }
 
-/* Deep-green contact area with a sage request panel and integrated FAQ. */
+/* Navy contact area with a pale-blue request panel and integrated FAQ. */
 .contacts {
   padding-block: 112px;
   color: var(--color-on-dark);
-  background: var(--color-forest);
+  background: var(--color-blue);
 }
 
 .contacts .section-label--light,
@@ -1048,7 +1049,7 @@ textarea:focus-visible {
   margin-top: 8px;
   padding: 14px 0;
   border: 0;
-  border-bottom: 1px solid oklch(0.2618 0.0591 130.98 / 0.5);
+  border-bottom: 1px solid oklch(0.2634 0.0735 262.15 / 0.5);
   border-radius: 0;
   color: var(--color-text);
   font: inherit;
@@ -1111,7 +1112,7 @@ textarea:focus-visible {
 
 .form-message--error {
   color: var(--color-on-dark);
-  background: var(--color-forest);
+  background: var(--color-blue);
 }
 
 .form-message--success {
@@ -1119,7 +1120,7 @@ textarea:focus-visible {
   grid-template-columns: auto 1fr;
   gap: 12px;
   color: var(--color-on-dark);
-  background: oklch(0.32 0.07 155);
+  background: var(--color-dark);
 }
 
 .form-message--success .button {
@@ -1315,7 +1316,7 @@ textarea:focus-visible {
   height: 100%;
   max-height: 520px;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 
 .dialog-thumbnails {
@@ -1434,7 +1435,7 @@ textarea:focus-visible {
 .dialog-content ul svg {
   width: 15px;
   flex: 0 0 auto;
-  color: var(--color-forest);
+  color: var(--color-blue);
 }
 
 .dialog-features {
@@ -1488,6 +1489,17 @@ textarea:focus-visible {
   color: var(--color-muted);
   font-size: 11px;
   line-height: 1.6;
+}
+
+/* Preserve the original product colours against the photos' native white background. */
+.spotlight-image,
+.dialog-gallery,
+.process-image {
+  background: var(--color-photo);
+}
+
+.contacts {
+  background: var(--color-dark);
 }
 
 @media (max-width: 1180px) {
