@@ -11,8 +11,8 @@
 
 Оригиналы изображений: `https://festacol.ru/wp-content/uploads/2025/10/` (`logo-festacol.png`, `vse.png`, `ms-pro.jpg`, `ms-pro2.jpg`, `ms-spc.jpg`, `ms-spc2.jpg`, `primier-pu.jpg`, `primier-pu2.jpg`, `pu2k.jpg`, `pu2k2.jpg`, `cleaner.jpg`, `cleaner2.jpg`).
 
-Фотографии оптимизированы в WebP без перерисовывания упаковки. Для продуктовой композиции созданы отдельные прозрачные производные с сохранением исходных изображений.
+Фотографии оптимизированы в WebP без перерисовывания упаковки. Для продуктовой композиции создана отдельная прозрачная производная MS-PRO с сохранением исходного изображения.
 
-Фоновая интерьерная фотография: Max Vakhtbovych, Pexels — https://www.pexels.com/photo/comfortable-couch-and-tv-set-in-living-room-decorated-with-wooden-walls-and-creative-lamps-6585760/. Лицензия Pexels: https://www.pexels.com/license/.
+Сторонние стоковые фотографии в новой версии не используются. Графические элементы построены на фирменных цветах и круговых контурах этикетки FESTACOL.
 
-Шрифты: Unbounded и Onest, Google Fonts. Иконки: Lucide, ISC. Интерфейсные компоненты: Radix UI, MIT.
+Шрифты: Onest и Golos Text, Google Fonts. Иконки: Lucide, ISC. Интерфейсные компоненты: Radix UI, MIT.
