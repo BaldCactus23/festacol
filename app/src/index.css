@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Golos Text', sans-serif;
+  font-family: 'Onest', sans-serif;
   color: oklch(0.205 0.012 80);
   background: oklch(0.975 0.008 90);
   font-synthesis: none;
