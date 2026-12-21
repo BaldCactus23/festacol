@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.verification/
+.verdict/
+*.tsbuildinfo
+source-assets/
+source-contact.jpg
+source-manifest.json
+collect_assets.py
+make_contact.py
+github_repo.py
+.DS_Store
