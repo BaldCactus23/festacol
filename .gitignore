@@ -8,5 +8,6 @@ source-contact.jpg
 source-manifest.json
 collect_assets.py
 make_contact.py
+prepare_assets.py
 github_repo.py
 .DS_Store
